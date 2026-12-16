@@ -402,26 +402,26 @@ export const PRODUCTS = [
     ]
   },
   {
-    id: 'scarf-silk',
-    name: 'شال ابریشمی',
-    subtitle: 'طرح مینیمال',
-    category: 'accessory',
-    price: 1250000,
-    oldPrice: null,
-    images: ['/images/scarf.jpg'],
-    colors: [C.beige, C.charcoal],
+    id: 'bag-shoulder',
+    name: 'کیف دوشی مینیمال',
+    subtitle: 'چرم مات',
+    category: 'bag',
+    price: 3290000,
+    oldPrice: 3890000,
+    images: ['/images/bag-2.jpg'],
+    colors: [C.beige, C.cream],
     sizes: ['تک‌سایز'],
     inStock: true,
-    popularity: 58,
+    popularity: 66,
     rating: 4.5,
-    reviews: 31,
-    createdAt: '2026-12-14',
+    reviews: 44,
+    createdAt: '2026-12-15',
     description:
-      'شال ابریشمی با لبه‌های دست‌دوز؛ لطیف، سبک و مناسب لایه‌بندی در تمام فصل‌ها.',
+      'کیف دوشی مینیمال با بند قابل تنظیم و فضای داخلی مرتب؛ سبک، کاربردی و هم‌نشین بی‌نقص استایل روزمره.',
     specs: [
-      { label: 'جنس', value: 'ابریشم طبیعی' },
-      { label: 'ابعاد', value: '۹۰ × ۹۰ سانتی‌متر' },
-      { label: 'شستشو', value: 'شستشوی دستی' }
+      { label: 'جنس', value: 'چرم مصنوعی مات' },
+      { label: 'ابعاد', value: '۲۴ × ۱۶ × ۷ سانتی‌متر' },
+      { label: 'بند', value: 'قابل تنظیم و جداشدنی' }
     ]
   }
 ]
