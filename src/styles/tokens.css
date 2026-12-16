@@ -1,0 +1,57 @@
+:root {
+  /* ── Surfaces ─────────────────────────────────────────────── */
+  --ink: #131315;
+  --ink-2: #191a1d;
+  --ink-3: #212226;
+  --ink-deep: #0e0e10;
+  --paper: #f5f0e6;
+  --paper-2: #efe8db;
+  --sand: #ece0c9;
+
+  /* ── Ink / text ───────────────────────────────────────────── */
+  --ivory: #f4eee3;
+  --ivory-2: rgba(244, 238, 227, 0.7);
+  --ivory-3: rgba(244, 238, 227, 0.45);
+  --on-paper: #17181a;
+  --on-paper-2: #5c5850;
+  --on-paper-3: #8a8479;
+
+  /* ── Accent ───────────────────────────────────────────────── */
+  --champagne: #e3c08d;
+  --champagne-soft: #edd4ab;
+  --champagne-deep: #c9a26a;
+
+  /* ── Lines & shadows ──────────────────────────────────────── */
+  --line: rgba(244, 238, 227, 0.1);
+  --line-strong: rgba(244, 238, 227, 0.2);
+  --line-paper: rgba(23, 24, 26, 0.12);
+  --shadow-card: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+  --shadow-lift: 0 34px 80px -34px rgba(0, 0, 0, 0.85);
+
+  /* ── Radii ────────────────────────────────────────────────── */
+  --r-xl: 28px;
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 10px;
+  --pill: 999px;
+
+  /* ── Type ─────────────────────────────────────────────────── */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  --shell: 1320px;
+  --gutter: clamp(20px, 4.4vw, 64px);
+  --section-y: clamp(64px, 8.5vw, 132px);
+  --header-h: 88px;
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 68px;
+  }
+}
