@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import { ChevronLeft, Menu, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { CATEGORIES } from '../../data/products'
 import { useUI } from '../../store/UIContext'
 import { cx } from '../../lib/format'
@@ -8,7 +8,7 @@ import { cx } from '../../lib/format'
 const SIDEBAR_CATEGORIES = CATEGORIES.filter((category) => !['dress', 'skirt'].includes(category.id))
 
 export default function Sidebar() {
-  const { sidebarOpen, setSidebarOpen } = useUI()
+  const { sidebarOpen, setSidebarOpen, navCollapsed, toggleNav } = useUI()
   const location = useLocation()
   const [params] = useSearchParams()
   const activeCategory = location.pathname === '/shop' ? params.get('category') : null
@@ -30,7 +30,8 @@ export default function Sidebar() {
 
       <aside
         className={cx(
-          'fixed inset-y-0 right-0 z-50 flex w-[302px] max-w-[88vw] flex-col p-2.5 transition-transform duration-500 ease-out lg:inset-y-4 lg:right-4 lg:w-[272px] lg:translate-x-0 xl:w-[296px]',
+          'fixed inset-y-0 right-0 z-50 flex w-[302px] max-w-[88vw] flex-col p-2.5 transition-transform duration-500 ease-out lg:inset-y-4 lg:right-4 lg:w-[272px] xl:w-[296px]',
+          navCollapsed ? 'lg:translate-x-full' : 'lg:translate-x-0',
           sidebarOpen ? 'translate-x-0' : 'translate-x-full'
         )}
         aria-label="منوی دسته‌بندی‌ها"
@@ -39,11 +40,11 @@ export default function Sidebar() {
           <div className="flex items-center justify-between">
             <button
               type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="منو"
-              className="icon-btn size-10 bg-transparent text-ink hover:bg-soft"
+              onClick={toggleNav}
+              aria-label="بستن پنل دسته‌بندی‌ها"
+              className="icon-btn hidden size-10 bg-transparent text-ink hover:bg-soft lg:grid"
             >
-              <Menu size={19} />
+              <ChevronRight size={19} />
             </button>
             <button
               type="button"
