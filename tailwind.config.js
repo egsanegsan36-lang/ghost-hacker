@@ -4,22 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        night: '#101010',
-        surface: '#171717',
-        graphite: '#252525',
-        soft: '#303030',
-        gold: '#C6A16B',
-        beige: '#D5C0A6',
-        ink: { DEFAULT: '#F5F1EB', soft: '#B5ADA4' }
+        night: '#FFFFFF',
+        surface: '#FFFFFF',
+        graphite: '#F5F2EC',
+        soft: '#EAE5DC',
+        line: '#E6E0D6',
+        gold: '#171614',
+        beige: '#B08D63',
+        ink: { DEFAULT: '#171614', soft: '#7A736A' }
       },
       fontFamily: {
         sans: ['Vazirmatn Variable', 'Vazirmatn', 'system-ui', 'sans-serif'],
         display: ['Cormorant Garamond', 'Georgia', 'serif']
       },
       boxShadow: {
-        panel: '0 40px 90px -50px rgba(0,0,0,0.95)',
-        card: '0 24px 60px -34px rgba(0,0,0,0.9)',
-        gold: '0 20px 45px -20px rgba(198,161,107,0.5)'
+        panel: '0 40px 90px -60px rgba(23,22,20,0.35)',
+        card: '0 24px 60px -44px rgba(23,22,20,0.4)',
+        gold: '0 18px 40px -24px rgba(23,22,20,0.45)'
       },
       borderRadius: {
         '4xl': '28px',

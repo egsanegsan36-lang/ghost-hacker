@@ -36,7 +36,7 @@ export default function Sidebar() {
         )}
         aria-label="منوی دسته‌بندی‌ها"
       >
-        <div className="flex h-full flex-col rounded-[30px] border border-white/[0.07] bg-surface p-4 shadow-panel">
+        <div className="flex h-full flex-col rounded-[30px] border border-line bg-surface p-4 shadow-panel">
           <div className="flex items-center justify-between">
             <button
               type="button"
@@ -60,7 +60,7 @@ export default function Sidebar() {
             <span className="font-display text-[26px] font-medium tracking-[0.18em] text-ink">
               MILANO
             </span>
-            <span className="font-display text-[26px] font-medium tracking-[0.18em] text-gold">
+            <span className="font-display text-[26px] font-medium tracking-[0.18em] text-beige">
               SHOP
             </span>
             <span className="mt-1 block text-[9px] tracking-[0.42em] text-ink-soft">بوتیک لوکس</span>
@@ -81,14 +81,14 @@ export default function Sidebar() {
                   className={cx(
                     'group flex items-center gap-3 rounded-full py-0.5 pe-2 ps-1 transition duration-300',
                     active
-                      ? 'bg-white/[0.06] ring-1 ring-inset ring-gold/50'
-                      : 'hover:bg-white/[0.04]'
+                      ? 'bg-graphite ring-1 ring-inset ring-gold/50'
+                      : 'hover:bg-graphite'
                   )}
                 >
                   <span
                     className={cx(
                       'size-9 shrink-0 overflow-hidden rounded-full border bg-graphite transition',
-                      active ? 'border-gold/70' : 'border-white/10 group-hover:border-white/25'
+                      active ? 'border-gold/70' : 'border-line group-hover:border-ink/25'
                     )}
                   >
                     <img
@@ -120,7 +120,7 @@ export default function Sidebar() {
             })}
           </nav>
 
-          <div className="relative mt-3 shrink-0 overflow-hidden rounded-[22px] border border-white/10">
+          <div className="relative mt-3 shrink-0 overflow-hidden rounded-[22px] border border-line">
             <img
               src="/images/wool-coat.jpg"
               alt="مجموعه پاییز و زمستان"
@@ -129,9 +129,9 @@ export default function Sidebar() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/10" />
             <div className="relative flex flex-col gap-0.5 p-3.5 pt-12">
-              <p className="text-[10px] tracking-[0.2em] text-gold">مجموعه فصل</p>
-              <p className="font-display text-base leading-tight text-ink">پاییز و زمستان</p>
-              <p className="font-display text-2xl leading-none text-beige">۱۴۰۵</p>
+              <p className="text-[10px] tracking-[0.2em] text-white/75">مجموعه فصل</p>
+              <p className="font-display text-base leading-tight text-white">پاییز و زمستان</p>
+              <p className="font-display text-2xl leading-none text-white/80">۱۴۰۵</p>
               <Link to="/shop" className="btn-gold mt-2.5 h-8 text-[11px]">
                 مشاهده مجموعه
               </Link>

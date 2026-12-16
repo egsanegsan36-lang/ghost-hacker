@@ -11,7 +11,7 @@ export default function Cart() {
 
   if (cartItems.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-[26px] border border-white/[0.06] bg-graphite/30 px-6 py-20 text-center">
+      <div className="flex flex-col items-center rounded-[26px] border border-line bg-graphite/30 px-6 py-20 text-center">
         <span className="grid size-16 place-items-center rounded-full bg-gold/10 text-gold">
           <ShoppingBag size={26} strokeWidth={1.5} />
         </span>
@@ -59,11 +59,11 @@ export default function Cart() {
             return (
               <article
                 key={item.key}
-                className="flex gap-3 rounded-[22px] border border-white/[0.06] bg-graphite/30 p-3 sm:gap-4 sm:p-4"
+                className="flex gap-3 rounded-[22px] border border-line bg-graphite/30 p-3 sm:gap-4 sm:p-4"
               >
                 <Link
                   to={`/product/${product.id}`}
-                  className="size-24 shrink-0 overflow-hidden rounded-2xl bg-[#1d1d1d] sm:size-28"
+                  className="size-24 shrink-0 overflow-hidden rounded-2xl bg-graphite sm:size-28"
                 >
                   <img
                     src={product.images[0]}
@@ -101,7 +101,7 @@ export default function Cart() {
                         onChange={(event) =>
                           updateCartItem(item.key, { size: event.target.value })
                         }
-                        className="rounded-lg border border-white/10 bg-[#1f1f1f] px-2 py-1 text-[10px] text-ink outline-none focus:border-gold/60"
+                        className="rounded-lg border border-line bg-graphite px-2 py-1 text-[10px] text-ink outline-none focus:border-gold/60"
                       >
                         {product.sizes.map((size) => (
                           <option key={size} value={size}>
@@ -118,7 +118,7 @@ export default function Cart() {
                         onChange={(event) =>
                           updateCartItem(item.key, { color: event.target.value })
                         }
-                        className="rounded-lg border border-white/10 bg-[#1f1f1f] px-2 py-1 text-[10px] text-ink outline-none focus:border-gold/60"
+                        className="rounded-lg border border-line bg-graphite px-2 py-1 text-[10px] text-ink outline-none focus:border-gold/60"
                       >
                         {product.colors.map((color) => (
                           <option key={color.name} value={color.name}>
@@ -152,7 +152,7 @@ export default function Cart() {
           </Link>
         </div>
 
-        <aside className="rounded-[24px] border border-white/[0.06] bg-surface p-5 lg:sticky lg:top-24">
+        <aside className="rounded-[24px] border border-line bg-surface p-5 lg:sticky lg:top-24">
           <h2 className="mb-4 text-sm font-semibold">خلاصه سفارش</h2>
           <dl className="flex flex-col gap-3 text-xs">
             <div className="flex items-center justify-between">

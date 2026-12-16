@@ -27,7 +27,7 @@ export default function ProductDetail() {
 
   if (!product) {
     return (
-      <div className="rounded-[24px] border border-white/[0.06] bg-graphite/30 px-6 py-20 text-center">
+      <div className="rounded-[24px] border border-line bg-graphite/30 px-6 py-20 text-center">
         <p className="text-sm text-ink">این محصول پیدا نشد.</p>
         <Link to="/shop" className="btn-gold mt-5 h-10 px-5 text-[11px]">
           بازگشت به فروشگاه
@@ -89,7 +89,7 @@ function ProductView({ product }) {
 
       <div className="grid gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         <div>
-          <div className="relative overflow-hidden rounded-[26px] border border-white/[0.06] bg-graphite">
+          <div className="relative overflow-hidden rounded-[26px] border border-line bg-graphite">
             <button
               type="button"
               onClick={() => setLightbox(true)}
@@ -103,7 +103,7 @@ function ProductView({ product }) {
               />
             </button>
             {discount > 0 && (
-              <span className="absolute right-4 top-4 rounded-full bg-gold px-2.5 py-1 text-[10px] font-bold text-[#241a0f]">
+              <span className="absolute right-4 top-4 rounded-full bg-gold px-2.5 py-1 text-[10px] font-bold text-white">
                 {toFa(discount)}٪ تخفیف
               </span>
             )}
@@ -119,7 +119,7 @@ function ProductView({ product }) {
                   aria-label={`تصویر ${toFa(index + 1)}`}
                   className={cx(
                     'size-16 overflow-hidden rounded-xl border transition sm:size-20',
-                    activeImage === index ? 'border-gold' : 'border-white/10 hover:border-white/30'
+                    activeImage === index ? 'border-gold' : 'border-line hover:border-white/30'
                   )}
                 >
                   <img src={image} alt="" className="size-full object-cover" loading="lazy" />
@@ -214,13 +214,13 @@ function ProductView({ product }) {
               type="button"
               onClick={share}
               aria-label="اشتراک‌گذاری"
-              className="icon-btn size-11 border border-white/15 bg-transparent hover:border-gold"
+              className="icon-btn size-11 border border-ink/15 bg-transparent hover:border-gold"
             >
               <Share2 size={15} />
             </button>
           </div>
 
-          <div className="grid gap-2 rounded-[22px] border border-white/[0.06] bg-graphite/30 p-4 text-[11px] text-ink-soft">
+          <div className="grid gap-2 rounded-[22px] border border-line bg-graphite/30 p-4 text-[11px] text-ink-soft">
             <div className="flex items-center gap-2">
               <Truck size={14} className="text-gold" />
               ارسال رایگان برای سفارش‌های بالای ۲ میلیون تومان
@@ -239,7 +239,7 @@ function ProductView({ product }) {
 
       <section className="mt-10">
         <h2 className="mb-4 text-lg font-semibold">مشخصات محصول</h2>
-        <div className="overflow-hidden rounded-[22px] border border-white/[0.06]">
+        <div className="overflow-hidden rounded-[22px] border border-line">
           {product.specs.map((spec, index) => (
             <div
               key={spec.label}
@@ -255,14 +255,14 @@ function ProductView({ product }) {
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-[22px] border border-white/[0.06] bg-graphite/30 p-4">
+          <div className="rounded-[22px] border border-line bg-graphite/30 p-4">
             <h3 className="mb-2 text-xs font-medium text-ink">اطلاعات ارسال</h3>
             <p className="text-[11px] leading-6 text-ink-soft">
               ارسال تهران ۲۴ ساعته و سایر شهرها ۲ تا ۴ روز کاری. سفارش‌های بالای ۲ میلیون تومان
               ارسال رایگان دارند.
             </p>
           </div>
-          <div className="rounded-[22px] border border-white/[0.06] bg-graphite/30 p-4">
+          <div className="rounded-[22px] border border-line bg-graphite/30 p-4">
             <h3 className="mb-2 text-xs font-medium text-ink">شرایط بازگشت</h3>
             <p className="text-[11px] leading-6 text-ink-soft">
               تا ۷ روز پس از دریافت، در صورت نداشتن اثر استفاده، امکان بازگشت یا تعویض سایز وجود
@@ -293,7 +293,7 @@ function ProductView({ product }) {
             type="button"
             onClick={() => setLightbox(false)}
             aria-label="بستن"
-            className="absolute left-4 top-4 grid size-10 place-items-center rounded-full bg-white/10 text-ink transition hover:bg-gold hover:text-[#241a0f]"
+            className="absolute left-4 top-4 grid size-10 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white hover:text-ink"
           >
             <X size={18} />
           </button>
@@ -312,11 +312,11 @@ function ProductView({ product }) {
                   setActiveImage((activeImage + product.images.length - 1) % product.images.length)
                 }}
                 aria-label="تصویر قبلی"
-                className="grid size-10 place-items-center rounded-full bg-white/10 text-ink hover:bg-gold hover:text-[#241a0f]"
+                className="grid size-10 place-items-center rounded-full bg-white/15 text-white hover:bg-white hover:text-ink"
               >
                 <ChevronRight size={18} />
               </button>
-              <span className="text-[11px] text-ink-soft">
+              <span className="text-[11px] text-white/70">
                 {formatNumber(activeImage + 1)} / {formatNumber(product.images.length)}
               </span>
               <button
@@ -326,7 +326,7 @@ function ProductView({ product }) {
                   setActiveImage((activeImage + 1) % product.images.length)
                 }}
                 aria-label="تصویر بعدی"
-                className="grid size-10 place-items-center rounded-full bg-white/10 text-ink hover:bg-gold hover:text-[#241a0f]"
+                className="grid size-10 place-items-center rounded-full bg-white/15 text-white hover:bg-white hover:text-ink"
               >
                 <ChevronLeft size={18} />
               </button>

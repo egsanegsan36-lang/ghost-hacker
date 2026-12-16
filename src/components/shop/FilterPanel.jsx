@@ -47,8 +47,8 @@ export default function FilterPanel({
                 className={cx(
                   'min-w-[40px] rounded-xl border px-2.5 py-1.5 text-[11px] transition',
                   active
-                    ? 'border-gold bg-gold font-semibold text-[#241a0f]'
-                    : 'border-white/10 bg-[#1f1f1f] text-ink-soft hover:border-gold/50 hover:text-ink'
+                    ? 'border-gold bg-gold font-semibold text-white'
+                    : 'border-line bg-graphite text-ink-soft hover:border-gold/50 hover:text-ink'
                 )}
               >
                 {size}
@@ -73,7 +73,7 @@ export default function FilterPanel({
                 title={color.name}
                 className={cx(
                   'grid size-8 place-items-center rounded-full border transition',
-                  active ? 'border-gold' : 'border-white/15 hover:border-white/40'
+                  active ? 'border-gold' : 'border-ink/15 hover:border-ink/40'
                 )}
               >
                 <span
@@ -103,7 +103,7 @@ export default function FilterPanel({
         />
       </div>
 
-      <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/[0.06] bg-[#1c1c1c] px-3 py-2.5">
+      <label className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-line bg-graphite px-3 py-2.5">
         <span className="text-xs text-ink">فقط کالاهای موجود</span>
         <input
           type="checkbox"

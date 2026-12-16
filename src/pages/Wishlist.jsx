@@ -10,7 +10,7 @@ export default function Wishlist() {
 
   if (products.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-[26px] border border-white/[0.06] bg-graphite/30 px-6 py-20 text-center">
+      <div className="flex flex-col items-center rounded-[26px] border border-line bg-graphite/30 px-6 py-20 text-center">
         <span className="grid size-16 place-items-center rounded-full bg-gold/10 text-gold">
           <Heart size={26} strokeWidth={1.5} />
         </span>

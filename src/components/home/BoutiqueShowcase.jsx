@@ -4,7 +4,6 @@ import { ShoppingBag, Zap } from 'lucide-react'
 import { featuredProduct, recommendedProducts } from '../../data/products'
 import { useStore } from '../../store/StoreContext'
 import FeaturedCard from './FeaturedCard'
-import BenefitsStrip from './BenefitsStrip'
 import ProductCarousel from '../product/ProductCarousel'
 import SectionHeading from '../ui/SectionHeading'
 
@@ -38,8 +37,6 @@ export default function BoutiqueShowcase() {
         />
         <ProductCarousel products={recommendedProducts} />
       </div>
-
-      <BenefitsStrip />
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <button type="button" onClick={addFeatured} className="btn-gold h-14 flex-[1.6] text-sm">

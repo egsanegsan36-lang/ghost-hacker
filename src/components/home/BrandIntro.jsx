@@ -10,7 +10,7 @@ const STATS = [
 export default function BrandIntro() {
   return (
     <Reveal>
-      <section className="grid items-center gap-8 rounded-[30px] border border-white/[0.06] bg-graphite/30 p-4 sm:p-6 lg:grid-cols-2 lg:gap-12 lg:p-8">
+      <section className="grid items-center gap-8 rounded-[30px] border border-line bg-graphite/30 p-4 sm:p-6 lg:grid-cols-2 lg:gap-12 lg:p-8">
         <div className="relative overflow-hidden rounded-[24px]">
           <img
             src="/images/trench-detail.jpg"
@@ -18,7 +18,7 @@ export default function BrandIntro() {
             loading="lazy"
             className="aspect-[4/3] w-full object-cover"
           />
-          <div className="absolute inset-0 ring-1 ring-inset ring-white/10" />
+          <div className="absolute inset-0 ring-1 ring-inset ring-ink/10" />
         </div>
 
         <div>
@@ -31,7 +31,7 @@ export default function BrandIntro() {
             سال‌ها می‌ماند. باور داریم استایل ماندگار از جزئیات کوچک ساخته می‌شود، نه از شلوغی.
           </p>
 
-          <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/[0.07] pt-6">
+          <div className="mt-6 grid grid-cols-3 gap-3 border-t border-line pt-6">
             {STATS.map((stat) => (
               <div key={stat.label}>
                 <p className="font-display text-2xl text-gold">{stat.value}</p>

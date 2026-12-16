@@ -52,7 +52,7 @@ export default function ProductCarousel({ products, className = '' }) {
           type="button"
           onClick={() => step(-1)}
           aria-label="محصولات قبلی"
-          className="icon-btn size-9 border border-white/10 bg-transparent hover:border-gold"
+          className="icon-btn size-9 border border-line bg-transparent hover:border-gold"
         >
           <ChevronRight size={16} />
         </button>
@@ -60,7 +60,7 @@ export default function ProductCarousel({ products, className = '' }) {
           type="button"
           onClick={() => step(1)}
           aria-label="محصولات بعدی"
-          className="icon-btn size-9 border border-white/10 bg-transparent hover:border-gold"
+          className="icon-btn size-9 border border-line bg-transparent hover:border-gold"
         >
           <ChevronLeft size={16} />
         </button>

@@ -43,7 +43,7 @@ export default function FeaturedCard({ size, color, onSizeChange, onColorChange 
               type="button"
               onClick={share}
               aria-label="اشتراک‌گذاری محصول"
-              className="icon-btn size-10 bg-black/45 backdrop-blur-md hover:bg-gold"
+              className="icon-btn size-10 bg-white/85 backdrop-blur-md hover:bg-white"
             >
               <Share2 size={16} />
             </button>
@@ -55,8 +55,8 @@ export default function FeaturedCard({ size, color, onSizeChange, onColorChange 
               className={cx(
                 'grid size-10 place-items-center rounded-full backdrop-blur-md transition duration-300',
                 liked
-                  ? 'bg-gold text-[#241a0f]'
-                  : 'bg-black/45 text-ink hover:bg-gold hover:text-[#241a0f]'
+                  ? 'bg-gold text-white'
+                  : 'bg-white/85 text-ink hover:bg-white'
               )}
             >
               <Heart size={16} fill={liked ? 'currentColor' : 'none'} />

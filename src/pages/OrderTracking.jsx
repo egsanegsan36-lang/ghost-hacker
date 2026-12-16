@@ -41,7 +41,7 @@ export default function OrderTracking() {
           onChange={(event) => setTerm(event.target.value)}
           placeholder="مثلاً MS-123456"
           aria-label="شماره سفارش"
-          className="h-12 w-full rounded-full border border-white/10 bg-[#1b1b1b] pe-4 ps-11 text-xs text-ink outline-none focus:border-gold/60"
+          className="h-12 w-full rounded-full border border-line bg-graphite pe-4 ps-11 text-xs text-ink outline-none focus:border-gold/60"
         />
         <button type="submit" className="btn-gold absolute left-1.5 top-1.5 h-9 px-4 text-[11px]">
           جستجو
@@ -49,13 +49,13 @@ export default function OrderTracking() {
       </form>
 
       {searched && !result && (
-        <p className="rounded-2xl border border-white/10 bg-graphite/30 px-4 py-6 text-center text-xs text-ink-soft">
+        <p className="rounded-2xl border border-line bg-graphite/30 px-4 py-6 text-center text-xs text-ink-soft">
           سفارشی با این شماره پیدا نشد.
         </p>
       )}
 
       {result && (
-        <div className="rounded-[24px] border border-white/[0.06] bg-surface p-5">
+        <div className="rounded-[24px] border border-line bg-surface p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-semibold">{result.id}</p>
@@ -72,8 +72,8 @@ export default function OrderTracking() {
                 <span
                   className={
                     index === 0
-                      ? 'grid size-6 place-items-center rounded-full bg-gold text-[9px] font-bold text-[#241a0f]'
-                      : 'grid size-6 place-items-center rounded-full border border-white/15 text-[9px] text-ink-soft'
+                      ? 'grid size-6 place-items-center rounded-full bg-gold text-[9px] font-bold text-white'
+                      : 'grid size-6 place-items-center rounded-full border border-ink/15 text-[9px] text-ink-soft'
                   }
                 >
                   {index + 1}
@@ -83,7 +83,7 @@ export default function OrderTracking() {
             ))}
           </ol>
 
-          <ul className="mt-4 flex flex-col gap-2 border-t border-white/[0.07] pt-4">
+          <ul className="mt-4 flex flex-col gap-2 border-t border-line pt-4">
             {result.items.map((item) => (
               <li key={`${item.id}-${item.size}`} className="flex items-center justify-between gap-2 text-[11px]">
                 <span className="truncate text-ink-soft">
@@ -93,7 +93,7 @@ export default function OrderTracking() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-3 text-xs font-semibold">
+          <p className="mt-3 flex items-center justify-between border-t border-line pt-3 text-xs font-semibold">
             <span>مبلغ کل</span>
             <span className="text-gold">{formatPrice(result.totals.total)}</span>
           </p>
@@ -107,7 +107,7 @@ export default function OrderTracking() {
             {orders.map((order) => (
               <li
                 key={order.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.06] bg-graphite/30 px-3 py-3"
+                className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-graphite/30 px-3 py-3"
               >
                 <div>
                   <p className="text-[11px] text-ink">{order.id}</p>
@@ -129,7 +129,7 @@ export default function OrderTracking() {
       )}
 
       {orders.length === 0 && !searched && (
-        <div className="flex flex-col items-center rounded-[24px] border border-white/[0.06] bg-graphite/30 px-6 py-12 text-center">
+        <div className="flex flex-col items-center rounded-[24px] border border-line bg-graphite/30 px-6 py-12 text-center">
           <span className="grid size-14 place-items-center rounded-full bg-gold/10 text-gold">
             <Package size={22} strokeWidth={1.6} />
           </span>

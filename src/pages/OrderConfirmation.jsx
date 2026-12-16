@@ -10,7 +10,7 @@ export default function OrderConfirmation() {
 
   if (!order) {
     return (
-      <div className="rounded-[26px] border border-white/[0.06] bg-graphite/30 px-6 py-20 text-center">
+      <div className="rounded-[26px] border border-line bg-graphite/30 px-6 py-20 text-center">
         <p className="text-sm text-ink">این سفارش پیدا نشد.</p>
         <Link to="/shop" className="btn-gold mt-5 h-10 px-5 text-[11px]">
           بازگشت به فروشگاه
@@ -21,7 +21,7 @@ export default function OrderConfirmation() {
 
   return (
     <div className="mx-auto max-w-2xl pb-4">
-      <div className="flex flex-col items-center rounded-[26px] border border-white/[0.06] bg-graphite/30 px-6 py-10 text-center">
+      <div className="flex flex-col items-center rounded-[26px] border border-line bg-graphite/30 px-6 py-10 text-center">
         <span className="grid size-16 place-items-center rounded-full bg-gold/15 text-gold animate-pop">
           <Check size={28} />
         </span>
@@ -33,12 +33,12 @@ export default function OrderConfirmation() {
         </p>
       </div>
 
-      <div className="mt-4 rounded-[24px] border border-white/[0.06] bg-surface p-5">
+      <div className="mt-4 rounded-[24px] border border-line bg-surface p-5">
         <h2 className="mb-4 text-sm font-semibold">اقلام سفارش</h2>
         <ul className="flex flex-col gap-3">
           {order.items.map((item) => (
             <li key={`${item.id}-${item.size}-${item.color}`} className="flex items-center gap-3">
-              <span className="size-14 shrink-0 overflow-hidden rounded-xl bg-[#1d1d1d]">
+              <span className="size-14 shrink-0 overflow-hidden rounded-xl bg-graphite">
                 <img src={item.image} alt={item.name} className="size-full object-cover" />
               </span>
               <span className="min-w-0 flex-1">
@@ -52,7 +52,7 @@ export default function OrderConfirmation() {
           ))}
         </ul>
 
-        <dl className="mt-4 flex flex-col gap-2 border-t border-white/[0.07] pt-4 text-xs">
+        <dl className="mt-4 flex flex-col gap-2 border-t border-line pt-4 text-xs">
           <div className="flex items-center justify-between">
             <dt className="text-ink-soft">جمع کالاها</dt>
             <dd>{formatPrice(order.totals.subtotal)}</dd>
@@ -68,7 +68,7 @@ export default function OrderConfirmation() {
         </dl>
       </div>
 
-      <div className="mt-4 rounded-[24px] border border-white/[0.06] bg-graphite/30 p-5">
+      <div className="mt-4 rounded-[24px] border border-line bg-graphite/30 p-5">
         <h2 className="mb-3 text-sm font-semibold">اطلاعات ارسال</h2>
         <p className="text-[11px] leading-6 text-ink-soft">
           {order.customer.fullName} — {order.customer.mobile}

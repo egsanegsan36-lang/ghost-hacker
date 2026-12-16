@@ -13,7 +13,7 @@ export default function ProductCard({ product, className = '' }) {
 
   return (
     <article className={cx('group flex flex-col', className)}>
-      <div className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-[#1d1d1d] shadow-card">
+      <div className="relative overflow-hidden rounded-xl bg-graphite">
         <Link
           to={`/product/${product.id}`}
           className="block aspect-[3/4] overflow-hidden"
@@ -24,24 +24,22 @@ export default function ProductCard({ product, className = '' }) {
             alt={product.name}
             loading="lazy"
             className={cx(
-              'size-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.06]',
+              'size-full object-cover transition duration-[900ms] ease-out group-hover:scale-[1.04]',
               !product.inStock && 'opacity-60 grayscale-[35%]'
             )}
           />
         </Link>
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-2.5">
-          {discount > 0 ? (
-            <span className="rounded-full bg-gold px-2 py-1 text-[10px] font-bold text-[#241a0f]">
-              {toFa(discount)}٪
-            </span>
-          ) : (
-            <span />
-          )}
-          {!product.inStock && (
-            <span className="rounded-full bg-black/70 px-2 py-1 text-[10px] text-ink">ناموجود</span>
-          )}
-        </div>
+        {discount > 0 && (
+          <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-ink px-2 py-1 text-[10px] font-medium text-white">
+            {toFa(discount)}٪
+          </span>
+        )}
+        {!product.inStock && (
+          <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-white/90 px-2 py-1 text-[10px] text-ink">
+            ناموجود
+          </span>
+        )}
 
         <button
           type="button"
@@ -49,13 +47,15 @@ export default function ProductCard({ product, className = '' }) {
           aria-label={liked ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
           aria-pressed={liked}
           className={cx(
-            'absolute left-2.5 top-2.5 grid size-9 place-items-center rounded-full backdrop-blur transition duration-300',
-            liked
-              ? 'bg-gold text-[#241a0f]'
-              : 'bg-black/45 text-ink hover:bg-gold hover:text-[#241a0f]'
+            'absolute left-2.5 top-2.5 grid size-8 place-items-center rounded-full bg-white/85 backdrop-blur transition duration-300',
+            liked ? 'text-ink' : 'text-ink/60 hover:text-ink'
           )}
         >
-          <Heart size={15} fill={liked ? 'currentColor' : 'none'} className={liked ? 'animate-pop' : ''} />
+          <Heart
+            size={15}
+            fill={liked ? 'currentColor' : 'none'}
+            className={liked ? 'animate-pop' : ''}
+          />
         </button>
 
         <div className="absolute inset-x-2.5 bottom-2.5 flex translate-y-3 gap-1.5 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 focus-within:translate-y-0 focus-within:opacity-100">
@@ -72,25 +72,22 @@ export default function ProductCard({ product, className = '' }) {
             type="button"
             onClick={() => openQuickView(product)}
             aria-label="مشاهده سریع"
-            className="icon-btn size-9 backdrop-blur"
+            className="grid size-9 place-items-center rounded-full bg-white/90 text-ink backdrop-blur transition hover:bg-white"
           >
             <Eye size={15} />
           </button>
         </div>
       </div>
 
-      <div className="mt-3 flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <Link
-            to={`/product/${product.id}`}
-            className="block truncate text-sm font-medium text-ink transition hover:text-gold"
-          >
-            {product.name}
-          </Link>
-          <p className="mt-0.5 truncate text-[11px] text-ink-soft">{product.subtitle}</p>
-        </div>
+      <div className="mt-3 flex flex-col items-center text-center">
+        <Link
+          to={`/product/${product.id}`}
+          className="block w-full truncate text-[13px] text-ink transition hover:opacity-70"
+        >
+          {product.name}
+        </Link>
+        <Price value={product.price} oldValue={product.oldPrice} size="sm" className="mt-1.5 justify-center" />
       </div>
-      <Price value={product.price} oldValue={product.oldPrice} size="sm" className="mt-2" />
     </article>
   )
 }

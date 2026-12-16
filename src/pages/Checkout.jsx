@@ -26,7 +26,7 @@ export default function Checkout() {
 
   if (cartItems.length === 0) {
     return (
-      <div className="flex flex-col items-center rounded-[26px] border border-white/[0.06] bg-graphite/30 px-6 py-20 text-center">
+      <div className="flex flex-col items-center rounded-[26px] border border-line bg-graphite/30 px-6 py-20 text-center">
         <span className="grid size-16 place-items-center rounded-full bg-gold/10 text-gold">
           <ShoppingBag size={26} strokeWidth={1.5} />
         </span>
@@ -76,7 +76,7 @@ export default function Checkout() {
 
       <form onSubmit={submit} noValidate className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start">
         <div className="flex flex-col gap-4">
-          <section className="rounded-[24px] border border-white/[0.06] bg-graphite/30 p-4 sm:p-5">
+          <section className="rounded-[24px] border border-line bg-graphite/30 p-4 sm:p-5">
             <h2 className="mb-4 text-sm font-semibold">اطلاعات گیرنده</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field
@@ -150,7 +150,7 @@ export default function Checkout() {
             </div>
           </section>
 
-          <section className="rounded-[24px] border border-white/[0.06] bg-graphite/30 p-4 sm:p-5">
+          <section className="rounded-[24px] border border-line bg-graphite/30 p-4 sm:p-5">
             <h2 className="mb-4 text-sm font-semibold">روش پرداخت</h2>
             <div className="flex flex-col gap-2">
               <PaymentOption
@@ -175,12 +175,12 @@ export default function Checkout() {
           </section>
         </div>
 
-        <aside className="rounded-[24px] border border-white/[0.06] bg-surface p-5 lg:sticky lg:top-24">
+        <aside className="rounded-[24px] border border-line bg-surface p-5 lg:sticky lg:top-24">
           <h2 className="mb-4 text-sm font-semibold">خلاصه سفارش</h2>
           <ul className="flex flex-col gap-3">
             {cartItems.map((item) => (
               <li key={item.key} className="flex items-center gap-2.5">
-                <span className="size-12 shrink-0 overflow-hidden rounded-xl bg-[#1d1d1d]">
+                <span className="size-12 shrink-0 overflow-hidden rounded-xl bg-graphite">
                   <img
                     src={item.product.images[0]}
                     alt={item.product.name}
@@ -200,7 +200,7 @@ export default function Checkout() {
             ))}
           </ul>
 
-          <dl className="mt-4 flex flex-col gap-2.5 border-t border-white/[0.07] pt-4 text-xs">
+          <dl className="mt-4 flex flex-col gap-2.5 border-t border-line pt-4 text-xs">
             <div className="flex items-center justify-between">
               <dt className="text-ink-soft">جمع کالاها</dt>
               <dd>{formatPrice(totals.subtotal)}</dd>
@@ -275,13 +275,13 @@ function PaymentOption({ active, onClick, icon, title, description }) {
         'flex items-center gap-3 rounded-2xl border px-4 py-3 text-right transition',
         active
           ? 'border-gold bg-gold/[0.08]'
-          : 'border-white/10 bg-[#1c1c1c] hover:border-white/25'
+          : 'border-line bg-graphite hover:border-ink/25'
       )}
     >
       <span
         className={cx(
           'grid size-9 shrink-0 place-items-center rounded-full',
-          active ? 'bg-gold text-[#241a0f]' : 'bg-white/5 text-ink-soft'
+          active ? 'bg-gold text-white' : 'bg-graphite text-ink-soft'
         )}
       >
         {icon}
@@ -295,7 +295,7 @@ function PaymentOption({ active, onClick, icon, title, description }) {
       <span
         className={cx(
           'grid size-4 place-items-center rounded-full border',
-          active ? 'border-gold' : 'border-white/25'
+          active ? 'border-gold' : 'border-ink/25'
         )}
       >
         {active && <span className="size-2 rounded-full bg-gold" />}

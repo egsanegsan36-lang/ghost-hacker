@@ -19,7 +19,7 @@ export function ColorPicker({ colors, value, onChange, label = 'رنگ' }) {
               aria-pressed={active}
               className={cx(
                 'grid size-8 place-items-center rounded-full border transition duration-300',
-                active ? 'border-gold' : 'border-white/15 hover:border-white/40'
+                active ? 'border-gold' : 'border-ink/15 hover:border-ink/40'
               )}
             >
               <span
@@ -53,8 +53,8 @@ export function SizePicker({ sizes, value, onChange, className = '', label = 'س
               className={cx(
                 'min-w-[42px] rounded-xl border px-3 py-2 text-xs transition duration-300',
                 active
-                  ? 'border-gold bg-gold font-semibold text-[#241a0f]'
-                  : 'border-white/10 bg-[#1f1f1f] text-ink-soft hover:border-gold/50 hover:text-ink'
+                  ? 'border-gold bg-gold font-semibold text-white'
+                  : 'border-line bg-graphite text-ink-soft hover:border-gold/50 hover:text-ink'
               )}
             >
               {size}
@@ -68,7 +68,7 @@ export function SizePicker({ sizes, value, onChange, className = '', label = 'س
 
 export function QuantityStepper({ value, onChange, min = 1, max = 10 }) {
   return (
-    <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#1f1f1f] p-1">
+    <div className="inline-flex items-center gap-1 rounded-full border border-line bg-graphite p-1">
       <button
         type="button"
         onClick={() => onChange(Math.min(value + 1, max))}

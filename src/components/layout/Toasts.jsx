@@ -16,8 +16,8 @@ export default function Toasts() {
             toast.tone === 'error'
               ? 'border-red-400/30 bg-red-950/80 text-red-100'
               : toast.tone === 'muted'
-                ? 'border-white/10 bg-[#1d1d1d]/95 text-ink-soft'
-                : 'border-gold/30 bg-[#1d1d1d]/95 text-ink'
+                ? 'border-line bg-surface/95 text-ink-soft'
+                : 'border-gold/30 bg-surface/95 text-ink'
           )}
         >
           <span

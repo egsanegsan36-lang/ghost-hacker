@@ -44,20 +44,20 @@ export default function QuickView() {
       aria-label={`مشاهده سریع ${quickView.name}`}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-[28px] border border-white/10 bg-surface shadow-panel animate-fade-up sm:rounded-[28px]"
+        className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-[28px] border border-line bg-surface shadow-panel animate-fade-up sm:rounded-[28px]"
         onClick={(event) => event.stopPropagation()}
       >
         <button
           type="button"
           onClick={closeQuickView}
           aria-label="بستن"
-          className="absolute left-4 top-4 z-10 grid size-9 place-items-center rounded-full bg-black/50 text-ink backdrop-blur transition hover:bg-gold hover:text-[#241a0f]"
+          className="absolute left-4 top-4 z-10 grid size-9 place-items-center rounded-full bg-white/85 text-ink backdrop-blur transition hover:bg-white"
         >
           <X size={16} />
         </button>
 
         <div className="grid gap-0 sm:grid-cols-2">
-          <div className="relative aspect-[4/5] overflow-hidden bg-[#1d1d1d] sm:aspect-auto sm:h-full">
+          <div className="relative aspect-[4/5] overflow-hidden bg-graphite sm:aspect-auto sm:h-full">
             <img
               src={quickView.images[0]}
               alt={quickView.name}
@@ -98,7 +98,7 @@ export default function QuickView() {
                 aria-label="علاقه‌مندی"
                 className={cx(
                   'icon-btn size-11',
-                  liked && 'bg-gold text-[#241a0f]'
+                  liked && 'bg-gold text-white'
                 )}
               >
                 <Heart size={16} fill={liked ? 'currentColor' : 'none'} />

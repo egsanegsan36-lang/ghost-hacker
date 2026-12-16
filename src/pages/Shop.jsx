@@ -123,7 +123,7 @@ export default function Shop() {
           type="search"
           placeholder="جستجوی محصولات..."
           aria-label="جستجوی محصولات"
-          className="h-11 w-full rounded-full border border-white/10 bg-[#1b1b1b] pe-4 ps-11 text-xs outline-none focus:border-gold/60"
+          className="h-11 w-full rounded-full border border-line bg-graphite pe-4 ps-11 text-xs outline-none focus:border-gold/60"
         />
       </form>
 
@@ -134,8 +134,8 @@ export default function Shop() {
           className={cx(
             'shrink-0 rounded-full border px-4 py-2 text-[11px] transition',
             category === 'all'
-              ? 'border-gold bg-gold font-semibold text-[#241a0f]'
-              : 'border-white/10 bg-[#1c1c1c] text-ink-soft hover:border-gold/50 hover:text-ink'
+              ? 'border-gold bg-gold font-semibold text-white'
+              : 'border-line bg-graphite text-ink-soft hover:border-gold/50 hover:text-ink'
           )}
         >
           همه
@@ -148,8 +148,8 @@ export default function Shop() {
             className={cx(
               'shrink-0 rounded-full border px-4 py-2 text-[11px] transition',
               category === item.id
-                ? 'border-gold bg-gold font-semibold text-[#241a0f]'
-                : 'border-white/10 bg-[#1c1c1c] text-ink-soft hover:border-gold/50 hover:text-ink'
+                ? 'border-gold bg-gold font-semibold text-white'
+                : 'border-line bg-graphite text-ink-soft hover:border-gold/50 hover:text-ink'
             )}
           >
             {item.name}
@@ -167,7 +167,7 @@ export default function Shop() {
             <SlidersHorizontal size={14} />
             فیلترها
             {activeCount > 0 && (
-              <span className="grid size-4 place-items-center rounded-full bg-gold text-[9px] font-bold text-[#241a0f]">
+              <span className="grid size-4 place-items-center rounded-full bg-gold text-[9px] font-bold text-white">
                 {formatNumber(activeCount)}
               </span>
             )}
@@ -189,7 +189,7 @@ export default function Shop() {
             value={sort}
             onChange={(event) => update({ sort: event.target.value })}
             aria-label="مرتب‌سازی محصولات"
-            className="h-10 rounded-full border border-white/10 bg-[#1c1c1c] px-3 text-[11px] text-ink outline-none focus:border-gold/60"
+            className="h-10 rounded-full border border-line bg-graphite px-3 text-[11px] text-ink outline-none focus:border-gold/60"
           >
             {SORTS.map((option) => (
               <option key={option.id} value={option.id}>
@@ -203,7 +203,7 @@ export default function Shop() {
       <div className="lg:grid lg:grid-cols-[1fr_248px] lg:gap-6">
         <div>
           {products.length === 0 ? (
-            <div className="rounded-[24px] border border-white/[0.06] bg-graphite/30 px-6 py-16 text-center">
+            <div className="rounded-[24px] border border-line bg-graphite/30 px-6 py-16 text-center">
               <p className="text-sm text-ink">محصولی با این مشخصات پیدا نشد.</p>
               <p className="mt-2 text-xs text-ink-soft">
                 فیلترها را تغییر دهید یا عبارت دیگری جستجو کنید.
@@ -229,7 +229,7 @@ export default function Shop() {
         </div>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-24 rounded-[22px] border border-white/[0.06] bg-graphite/30 p-4">
+          <div className="sticky top-24 rounded-[22px] border border-line bg-graphite/30 p-4">
             <FilterPanel
               sizes={sizes}
               setSizes={setSizes}
@@ -256,7 +256,7 @@ export default function Shop() {
           aria-label="فیلتر محصولات"
         >
           <div
-            className="max-h-[85vh] w-full overflow-y-auto rounded-t-[28px] border border-white/10 bg-surface p-5 animate-fade-up"
+            className="max-h-[85vh] w-full overflow-y-auto rounded-t-[28px] border border-line bg-surface p-5 animate-fade-up"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between">

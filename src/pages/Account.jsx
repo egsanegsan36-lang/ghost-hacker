@@ -53,8 +53,8 @@ function AuthPanel() {
         </p>
       </div>
 
-      <div className="rounded-[26px] border border-white/[0.06] bg-graphite/30 p-5 sm:p-6">
-        <div className="mb-5 grid grid-cols-2 gap-1 rounded-full border border-white/10 bg-[#1b1b1b] p-1">
+      <div className="rounded-[26px] border border-line bg-graphite/30 p-5 sm:p-6">
+        <div className="mb-5 grid grid-cols-2 gap-1 rounded-full border border-line bg-graphite p-1">
           {[
             { id: 'login', label: 'ورود' },
             { id: 'register', label: 'ثبت‌نام' }
@@ -68,7 +68,7 @@ function AuthPanel() {
               }}
               className={cx(
                 'rounded-full py-2 text-xs transition',
-                mode === tab.id ? 'bg-gold font-semibold text-[#241a0f]' : 'text-ink-soft'
+                mode === tab.id ? 'bg-gold font-semibold text-white' : 'text-ink-soft'
               )}
             >
               {tab.label}
@@ -146,7 +146,7 @@ function ProfilePanel() {
 
   return (
     <div className="pb-4">
-      <div className="mb-6 flex items-center gap-4 rounded-[26px] border border-white/[0.06] bg-graphite/30 p-5">
+      <div className="mb-6 flex items-center gap-4 rounded-[26px] border border-line bg-graphite/30 p-5">
         <span className="grid size-14 shrink-0 place-items-center rounded-full bg-gold/15 font-display text-xl text-gold">
           {(user.name || 'م').trim().charAt(0)}
         </span>
@@ -180,8 +180,8 @@ function ProfilePanel() {
               className={cx(
                 'flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[11px] transition',
                 tab === item.id
-                  ? 'border-gold bg-gold font-semibold text-[#241a0f]'
-                  : 'border-white/10 bg-[#1c1c1c] text-ink-soft hover:text-ink'
+                  ? 'border-gold bg-gold font-semibold text-white'
+                  : 'border-line bg-graphite text-ink-soft hover:text-ink'
               )}
             >
               <Icon size={13} />
@@ -191,7 +191,7 @@ function ProfilePanel() {
         })}
         <Link
           to="/wishlist"
-          className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-[#1c1c1c] px-4 py-2 text-[11px] text-ink-soft transition hover:text-ink"
+          className="flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-graphite px-4 py-2 text-[11px] text-ink-soft transition hover:text-ink"
         >
           <Heart size={13} />
           علاقه‌مندی‌ها ({toFa(wishlist.length)})
@@ -204,7 +204,7 @@ function ProfilePanel() {
             event.preventDefault()
             updateProfile({ name, email, address })
           }}
-          className="rounded-[24px] border border-white/[0.06] bg-surface p-5"
+          className="rounded-[24px] border border-line bg-surface p-5"
         >
           <h2 className="mb-4 text-sm font-semibold">اطلاعات شخصی</h2>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -235,7 +235,7 @@ function ProfilePanel() {
             event.preventDefault()
             updateProfile({ name: user.name, email: user.email, address })
           }}
-          className="rounded-[24px] border border-white/[0.06] bg-surface p-5"
+          className="rounded-[24px] border border-line bg-surface p-5"
         >
           <h2 className="mb-4 text-sm font-semibold">آدرس تحویل</h2>
           <textarea
@@ -252,7 +252,7 @@ function ProfilePanel() {
       )}
 
       {tab === 'orders' && (
-        <div className="rounded-[24px] border border-white/[0.06] bg-surface p-5">
+        <div className="rounded-[24px] border border-line bg-surface p-5">
           <h2 className="mb-4 text-sm font-semibold">سفارش‌های من</h2>
           {orders.length === 0 ? (
             <div className="py-6 text-center">
@@ -266,7 +266,7 @@ function ProfilePanel() {
               {orders.map((order) => (
                 <li
                   key={order.id}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.06] bg-[#1c1c1c] px-3 py-3"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-graphite px-3 py-3"
                 >
                   <div className="min-w-0">
                     <p className="text-[11px] text-ink">{order.id}</p>

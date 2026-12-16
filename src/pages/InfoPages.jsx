@@ -24,7 +24,7 @@ export function About() {
       title="میلانوشاپ؛ بوتیک لوکس زنانه"
       description="میلانوشاپ از یک باور ساده شکل گرفت: پوشاک لوکس نباید پرصدا باشد. ما قطعاتی را انتخاب می‌کنیم که سال‌ها همراه شما بمانند — با پارچه‌ای که کیفیتش را حس می‌کنید و برشی که فرم بدن را زیباتر نشان می‌دهد."
     >
-      <div className="overflow-hidden rounded-[26px] border border-white/[0.06]">
+      <div className="overflow-hidden rounded-[26px] border border-line">
         <img src="/images/trench-hero.jpg" alt="مجموعه میلانوشاپ" className="aspect-[16/10] w-full object-cover object-[50%_20%]" />
       </div>
 
@@ -34,7 +34,7 @@ export function About() {
           { title: 'طراحی مینیمال', text: 'تمرکز ما بر خطوط ساده و رنگ‌های خاکی است؛ چیزی که هرگز از مد نمی‌افتد.' },
           { title: 'تجربه‌ی آرام', text: 'از بسته‌بندی تا پشتیبانی، همه‌چیز برای خریدی بی‌دغدغه طراحی شده است.' }
         ].map((item) => (
-          <div key={item.title} className="rounded-[22px] border border-white/[0.06] bg-graphite/30 p-4">
+          <div key={item.title} className="rounded-[22px] border border-line bg-graphite/30 p-4">
             <h2 className="text-xs font-medium text-gold">{item.title}</h2>
             <p className="mt-2 text-[11px] leading-6 text-ink-soft">{item.text}</p>
           </div>
@@ -59,7 +59,7 @@ export function Contact() {
       description="برای سوال درباره سفارش، سایز یا استایل، تیم پشتیبانی میلانوشاپ هر روز از ۹ تا ۲۱ پاسخگوی شماست."
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[24px] border border-white/[0.06] bg-graphite/30 p-5">
+        <div className="rounded-[24px] border border-line bg-graphite/30 p-5">
           <h2 className="mb-4 text-sm font-semibold">راه‌های ارتباطی</h2>
           <ul className="flex flex-col gap-3 text-[11px] text-ink-soft">
             <li className="flex items-center gap-2">
@@ -91,7 +91,7 @@ export function Contact() {
             setSent(true)
             setForm({ name: '', email: '', message: '' })
           }}
-          className="rounded-[24px] border border-white/[0.06] bg-surface p-5"
+          className="rounded-[24px] border border-line bg-surface p-5"
         >
           <h2 className="mb-4 text-sm font-semibold">ارسال پیام</h2>
           <div className="flex flex-col gap-3">
@@ -165,7 +165,7 @@ export function Faq() {
         {FAQ_ITEMS.map((item) => (
           <details
             key={item.q}
-            className="group rounded-[20px] border border-white/[0.06] bg-graphite/30 px-4 py-3 transition open:border-gold/30"
+            className="group rounded-[20px] border border-line bg-graphite/30 px-4 py-3 transition open:border-gold/30"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs text-ink">
               {item.q}
@@ -186,7 +186,7 @@ export function SizeGuide() {
       title="راهنمای سایز"
       description="اندازه‌ها بر حسب سانتی‌متر و دور بدن است. در صورت تردید بین دو سایز، سایز بزرگ‌تر را انتخاب کنید."
     >
-      <div className="overflow-hidden rounded-[22px] border border-white/[0.06]">
+      <div className="overflow-hidden rounded-[22px] border border-line">
         <table className="w-full text-center text-[11px]">
           <thead className="bg-graphite/60 text-ink">
             <tr>
@@ -212,7 +212,7 @@ export function SizeGuide() {
         </table>
       </div>
 
-      <div className="mt-4 rounded-[22px] border border-white/[0.06] bg-graphite/30 p-4 text-[11px] leading-6 text-ink-soft">
+      <div className="mt-4 rounded-[22px] border border-line bg-graphite/30 p-4 text-[11px] leading-6 text-ink-soft">
         <p className="mb-2 font-medium text-ink">نکات اندازه‌گیری</p>
         <p>با متر پارچه‌ای و لباس چسبان اندازه بگیرید. متر نباید کشیده یا شل باشد.</p>
       </div>
@@ -234,7 +234,7 @@ export function Returns() {
           { title: 'مراحل درخواست', text: 'با پشتیبانی تماس بگیرید یا از بخش پیگیری سفارش درخواست خود را ثبت کنید.' },
           { title: 'بازگشت وجه', text: 'پس از تأیید کارشناس، مبلغ حداکثر تا ۷۲ ساعت کاری به حساب شما بازمی‌گردد.' }
         ].map((item) => (
-          <div key={item.title} className="rounded-[20px] border border-white/[0.06] bg-graphite/30 p-4">
+          <div key={item.title} className="rounded-[20px] border border-line bg-graphite/30 p-4">
             <h2 className="text-xs font-medium text-gold">{item.title}</h2>
             <p className="mt-2 text-[11px] leading-6 text-ink-soft">{item.text}</p>
           </div>
@@ -251,7 +251,7 @@ export function Terms() {
       title="قوانین و مقررات"
       description="استفاده از خدمات میلانوشاپ به معنای پذیرش قوانین زیر است."
     >
-      <div className="flex flex-col gap-4 rounded-[24px] border border-white/[0.06] bg-graphite/30 p-5 text-[11px] leading-7 text-ink-soft">
+      <div className="flex flex-col gap-4 rounded-[24px] border border-line bg-graphite/30 p-5 text-[11px] leading-7 text-ink-soft">
         <p>
           <span className="text-ink">۱. ثبت سفارش:</span> با ثبت سفارش، اطلاعات وارد شده توسط
           خریدار تأیید می‌شود. مسئولیت صحت آدرس و شماره تماس با خریدار است.

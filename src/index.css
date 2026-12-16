@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
@@ -14,10 +14,6 @@
 
   body {
     @apply bg-night font-sans text-ink antialiased;
-    background-image:
-      radial-gradient(1100px 620px at 88% -8%, rgba(198, 161, 107, 0.09), transparent 62%),
-      radial-gradient(900px 520px at -5% 4%, rgba(213, 192, 166, 0.05), transparent 58%);
-    background-attachment: fixed;
     overflow-x: hidden;
   }
 
@@ -30,8 +26,8 @@
   }
 
   ::selection {
-    background: rgba(198, 161, 107, 0.35);
-    color: #f5f1eb;
+    background: rgba(23, 22, 20, 0.9);
+    color: #ffffff;
   }
 
   input,
@@ -52,25 +48,25 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #101010;
+    background: #f5f2ec;
   }
   ::-webkit-scrollbar-thumb {
-    background: #303030;
-    border: 2px solid #101010;
+    background: #d9d2c6;
+    border: 2px solid #f5f2ec;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #c6a16b;
+    background: #b9ae9c;
   }
 }
 
 @layer components {
   .surface {
-    @apply rounded-[26px] border border-white/[0.06] bg-surface;
+    @apply rounded-[26px] border border-line bg-surface;
   }
 
   .surface-soft {
-    @apply rounded-[22px] border border-white/[0.06] bg-graphite/60;
+    @apply rounded-[22px] border border-line bg-graphite/60;
   }
 
   .btn {
@@ -78,27 +74,27 @@
   }
 
   .btn-gold {
-    @apply btn bg-gradient-to-b from-[#DCBB84] to-[#BE9559] font-semibold text-[#241a0f] hover:brightness-110 hover:shadow-gold active:scale-[0.99];
+    @apply btn bg-ink font-medium text-white hover:bg-black hover:shadow-gold active:scale-[0.99];
   }
 
   .btn-dark {
-    @apply btn border border-white/[0.06] bg-soft text-ink hover:bg-[#3b3b3b] active:scale-[0.99];
+    @apply btn border border-line bg-surface text-ink hover:border-ink/30 hover:bg-graphite active:scale-[0.99];
   }
 
   .btn-outline {
-    @apply btn border border-white/15 text-ink hover:border-gold/70 hover:text-beige active:scale-[0.99];
+    @apply btn border border-ink/20 text-ink hover:border-ink hover:bg-ink hover:text-white active:scale-[0.99];
   }
 
   .icon-btn {
-    @apply grid place-items-center rounded-full bg-soft/80 text-ink/90 transition-all duration-300 hover:bg-gold hover:text-[#241a0f];
+    @apply grid place-items-center rounded-full text-ink transition-all duration-300 hover:bg-graphite;
   }
 
   .field {
-    @apply w-full rounded-2xl border border-white/10 bg-[#1b1b1b] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-gold/70 focus:ring-2 focus:ring-gold/15;
+    @apply w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-ink/40 focus:ring-2 focus:ring-ink/5;
   }
 
   .eyebrow {
-    @apply text-[11px] font-medium tracking-[0.22em] text-gold/90;
+    @apply text-[10px] font-medium tracking-[0.26em] text-ink-soft;
   }
 
   .no-scrollbar {
