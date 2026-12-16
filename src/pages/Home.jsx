@@ -1,4 +1,5 @@
 import { bestSellers, newArrivals } from '../data/products'
+import CinematicHero from '../components/home/CinematicHero'
 import BoutiqueShowcase from '../components/home/BoutiqueShowcase'
 import CategoryGrid from '../components/home/CategoryGrid'
 import SeasonalCollection from '../components/home/SeasonalCollection'
@@ -11,6 +12,8 @@ import Reveal from '../components/ui/Reveal'
 export default function Home() {
   return (
     <div className="flex flex-col gap-14 pb-4">
+      <CinematicHero />
+
       <BoutiqueShowcase />
 
       <Reveal>
