@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-night font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(1100px 620px at 88% -8%, rgba(198, 161, 107, 0.09), transparent 62%),
+      radial-gradient(900px 520px at -5% 4%, rgba(213, 192, 166, 0.05), transparent 58%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(198, 161, 107, 0.35);
+    color: #f5f1eb;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #101010;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #303030;
+    border: 2px solid #101010;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c6a16b;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-[26px] border border-white/[0.06] bg-surface;
+  }
+
+  .surface-soft {
+    @apply rounded-[22px] border border-white/[0.06] bg-graphite/60;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-gold {
+    @apply btn bg-gradient-to-b from-[#DCBB84] to-[#BE9559] font-semibold text-[#241a0f] hover:brightness-110 hover:shadow-gold active:scale-[0.99];
+  }
+
+  .btn-dark {
+    @apply btn border border-white/[0.06] bg-soft text-ink hover:bg-[#3b3b3b] active:scale-[0.99];
+  }
+
+  .btn-outline {
+    @apply btn border border-white/15 text-ink hover:border-gold/70 hover:text-beige active:scale-[0.99];
+  }
+
+  .icon-btn {
+    @apply grid place-items-center rounded-full bg-soft/80 text-ink/90 transition-all duration-300 hover:bg-gold hover:text-[#241a0f];
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-[#1b1b1b] px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/70 focus:border-gold/70 focus:ring-2 focus:ring-gold/15;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-medium tracking-[0.22em] text-gold/90;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
